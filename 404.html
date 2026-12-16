@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F2A4A">
+
+  <title>Halaman Tidak Ditemukan — RentTrack | AppHub Nusantara</title>
+  <meta name="description" content="Halaman yang Anda cari tidak ditemukan di RentTrack. Kembali ke dashboard untuk melanjutkan pengelolaan rental Anda.">
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Halaman Tidak Ditemukan — RentTrack">
+  <meta property="og:description" content="Halaman yang Anda cari tidak ditemukan di RentTrack.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="RentTrack">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/watermark.css">
+
+  <style>
+    /* ============================================================
+       404 PAGE — Spesifik untuk halaman error
+       ============================================================ */
+    .error-page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--color-bg, #F4F6FA);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .error-page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(600px 400px at 15% 0%, rgba(15, 42, 74, 0.08), transparent 60%),
+        radial-gradient(500px 400px at 100% 100%, rgba(255, 138, 0, 0.08), transparent 60%);
+      pointer-events: none;
+    }
+
+    .error-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      gap: 12px;
+    }
+
+    .error-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--color-navy, #0F2A4A);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .error-brand img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .error-brand small {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--color-orange, #FF8A00);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-top: -2px;
+    }
+
+    .error-header-credit {
+      font-size: 0.78rem;
+      color: var(--color-text-muted, #64748B);
+      text-align: right;
+      line-height: 1.3;
+    }
+
+    .error-header-credit a {
+      color: var(--color-navy, #0F2A4A);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(15, 42, 74, 0.35);
+    }
+
+    .error-header-credit a:hover {
+      color: var(--color-orange, #FF8A00);
+      border-color: var(--color-orange, #FF8A00);
+    }
+
+    .error-main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px 48px;
+    }
+
+    .error-card {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 40px 32px 36px;
+      box-shadow:
+        0 1px 2px rgba(15, 42, 74, 0.06),
+        0 20px 40px -12px rgba(15, 42, 74, 0.12);
+      border: 1px solid rgba(15, 42, 74, 0.06);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .error-card::after {
+      content: "INI HANYA CONTOH";
+      position: absolute;
+      top: 14px;
+      right: -34px;
+      transform: rotate(38deg);
+      background: rgba(255, 138, 0, 0.12);
+      color: rgba(255, 138, 0, 0.75);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 4px 44px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .error-code {
+      font-size: clamp(4rem, 15vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -4px;
+      background: linear-gradient(135deg, #0F2A4A 0%, #1E5BA8 55%, #FF8A00 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 4px;
+      user-select: none;
+    }
+
+    .error-illustration {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px auto 20px;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(15, 42, 74, 0.08), rgba(30, 91, 168, 0.12));
+      color: var(--color-navy, #0F2A4A);
+    }
+
+    .error-illustration svg {
+      width: 44px;
+      height: 44px;
+      animation: error-float 3s ease-in-out infinite;
+    }
+
+    @keyframes error-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .error-title {
+      font-size: clamp(1.25rem, 4vw, 1.55rem);
+      font-weight: 800;
+      color: var(--color-navy, #0F2A4A);
+      margin: 0 0 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .error-desc {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--color-text-muted, #64748B);
+      margin: 0 0 24px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .error-path {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      background: #F1F5F9;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 26px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      border: 1px solid #E2E8F0;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .error-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      min-height: 44px;
+      user-select: none;
+    }
+
+    .error-btn:active {
+      transform: translateY(1px);
+    }
+
+    .error-btn-primary {
+      background: linear-gradient(135deg, #0F2A4A 0%, #1E5BA8 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -8px rgba(15, 42, 74, 0.45);
+    }
+
+    .error-btn-primary:hover {
+      box-shadow: 0 12px 24px -8px rgba(15, 42, 74, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .error-btn-outline {
+      background: #ffffff;
+      color: var(--color-navy, #0F2A4A);
+      border-color: rgba(15, 42, 74, 0.15);
+    }
+
+    .error-btn-outline:hover {
+      border-color: var(--color-orange, #FF8A00);
+      color: var(--color-orange, #FF8A00);
+    }
+
+    .error-btn svg {
+      flex-shrink: 0;
+    }
+
+    .error-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #E2E8F0, transparent);
+      margin: 8px 0 18px;
+    }
+
+    .error-suggestions-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--color-text-muted, #64748B);
+      margin: 0 0 12px;
+    }
+
+    .error-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .error-chip {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .error-chip:hover {
+      background: var(--color-navy, #0F2A4A);
+      color: #ffffff;
+      border-color: var(--color-navy, #0F2A4A);
+    }
+
+    .error-footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px 24px 28px;
+      font-size: 0.78rem;
+      color: var(--color-text-muted, #64748B);
+      line-height: 1.5;
+    }
+
+    .error-footer a {
+      color: var(--color-navy, #0F2A4A);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(15, 42, 74, 0.35);
+    }
+
+    .error-footer a:hover {
+      color: var(--color-orange, #FF8A00);
+      border-color: var(--color-orange, #FF8A00);
+    }
+
+    .error-footer .error-warn {
+      display: block;
+      margin-top: 6px;
+      color: var(--color-orange, #FF8A00);
+      font-weight: 600;
+    }
+
+    /* Responsive tweak */
+    @media (max-width: 480px) {
+      .error-header {
+        padding: 14px 16px;
+      }
+      .error-main {
+        padding: 20px 16px 32px;
+      }
+      .error-card {
+        padding: 32px 22px 28px;
+        border-radius: 16px;
+      }
+      .error-card::after {
+        font-size: 8px;
+        padding: 3px 40px;
+        top: 12px;
+        right: -30px;
+      }
+      .error-actions {
+        flex-direction: column;
+      }
+      .error-btn {
+        width: 100%;
+      }
+      .error-header-credit {
+        font-size: 0.7rem;
+      }
+      .error-brand small {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .error-illustration svg {
+        animation: none;
+      }
+      .error-btn,
+      .error-btn:active,
+      .error-btn:hover {
+        transition: none;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="error-page">
+
+    <!-- Watermark bar -->
+    <div class="running-watermark" aria-hidden="true">
+      <div class="running-watermark-track">
+        <span>Website dibuat oleh <a href="https://wa.me/6288970200455" target="_blank" rel="noopener">AppHub Nusantara</a> • HANYA DEMO</span>
+        <span>Website dibuat oleh <a href="https://wa.me/6288970200455" target="_blank" rel="noopener">AppHub Nusantara</a> • HANYA DEMO</span>
+        <span>Website dibuat oleh <a href="https://wa.me/6288970200455" target="_blank" rel="noopener">AppHub Nusantara</a> • HANYA DEMO</span>
+        <span>Website dibuat oleh <a href="https://wa.me/6288970200455" target="_blank" rel="noopener">AppHub Nusantara</a> • HANYA DEMO</span>
+      </div>
+    </div>
+
+    <header class="error-header">
+      <a href="index.html" class="error-brand" aria-label="Kembali ke RentTrack">
+        <img src="assets/img/logo.png" alt="RentTrack" width="36" height="36">
+        <span>
+          RentTrack
+          <small>Free Demo</small>
+        </span>
+      </a>
+      <div class="error-header-credit">
+        oleh <a href="https://wa.me/6288970200455" target="_blank" rel="noopener">AppHub Nusantara</a>
+      </div>
+    </header>
+
+    <main class="error-main">
+      <div class="error-card">
+
+        <div class="error-code" aria-hidden="true">404</div>
+
+        <div class="error-illustration" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+
+        <h1 class="error-title">Halaman Tidak Ditemukan</h1>
+
+        <p class="error-desc">
+          Maaf, halaman yang Anda cari tidak tersedia atau sudah dipindahkan.
+          Periksa kembali alamatnya, atau kembali ke halaman utama untuk melanjutkan.
+        </p>
+
+        <span class="error-path" id="error-path" aria-label="Alamat yang tidak ditemukan">
+          /halaman-tidak-ada
+        </span>
+
+        <div class="error-actions">
+          <a href="index.html" class="error-btn error-btn-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg>
+            Kembali ke Dashboard
+          </a>
+          <button type="button" class="error-btn error-btn-outline" id="btn-error-back">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg>
+            Halaman Sebelumnya
+          </button>
+        </div>
+
+        <div class="error-divider"></div>
+
+        <p class="error-suggestions-title">Mungkin Anda mencari</p>
+        <div class="error-suggestions">
+          <a class="error-chip" href="index.html">Dashboard</a>
+          <a class="error-chip" href="index.html#inventory">Inventaris</a>
+          <a class="error-chip" href="index.html#rentals">Transaksi</a>
+          <a class="error-chip" href="index.html#calendar">Kalender</a>
+          <a class="error-chip" href="index.html#reports">Laporan</a>
+          <a class="error-chip" href="index.html#about">Tentang Aplikasi</a>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="error-footer">
+      <p>
+        © <span id="error-year"></span> RentTrack — Free Demo.
+        Website dibuat oleh
+        <a href="https://wa.me/6288970200455" target="_blank" rel="noopener">AppHub Nusantara</a>.
+      </p>
+      <span class="error-warn">INI HANYA CONTOH — BUKAN TRANSAKSI NYATA</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Tahun footer
+      var yearEl = document.getElementById("error-year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Tampilkan path yang dicari pengguna (jika tersedia)
+      var pathEl = document.getElementById("error-path");
+      if (pathEl) {
+        var p = window.location.pathname;
+        try {
+          p = decodeURIComponent(p);
+        } catch (e) {}
+        pathEl.textContent = p || "/";
+      }
+
+      // Tombol kembali
+      var backBtn = document.getElementById("btn-error-back");
+      if (backBtn) {
+        backBtn.addEventListener("click", function () {
+          if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            window.location.href = "index.html";
+          }
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
