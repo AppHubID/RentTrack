@@ -1,0 +1,650 @@
+/* ============================================================
+   RentTrack — Dashboard Styles
+   Styling khusus untuk halaman Dashboard:
+   KPI grid, grafik penyewaan, barang populer, aktivitas terbaru
+   ============================================================ */
+
+/* ---------- Dashboard wrapper ---------- */
+.dashboard-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ---------- KPI grid ---------- */
+.dashboard-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.dashboard-kpi-grid .kpi-card {
+  min-height: 96px;
+}
+
+/* Varian KPI dengan aksen kiri berwarna */
+.dashboard-kpi-grid .kpi-card.kpi-accent-navy::before,
+.dashboard-kpi-grid .kpi-card.kpi-accent-blue::before,
+.dashboard-kpi-grid .kpi-card.kpi-accent-orange::before,
+.dashboard-kpi-grid .kpi-card.kpi-accent-green::before,
+.dashboard-kpi-grid .kpi-card.kpi-accent-red::before,
+.dashboard-kpi-grid .kpi-card.kpi-accent-warn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+}
+
+.dashboard-kpi-grid .kpi-card.kpi-accent-navy::before   { background: var(--color-navy); }
+.dashboard-kpi-grid .kpi-card.kpi-accent-blue::before   { background: var(--color-blue); }
+.dashboard-kpi-grid .kpi-card.kpi-accent-orange::before { background: var(--color-orange); }
+.dashboard-kpi-grid .kpi-card.kpi-accent-green::before  { background: var(--color-success); }
+.dashboard-kpi-grid .kpi-card.kpi-accent-red::before    { background: var(--color-danger); }
+.dashboard-kpi-grid .kpi-card.kpi-accent-warn::before   { background: var(--color-warning); }
+
+/* ---------- Dashboard layout 2 kolom (desktop) ---------- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1.6fr 1fr;
+  }
+
+  .dashboard-grid .dashboard-full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Chart container ---------- */
+.dashboard-chart-card {
+  position: relative;
+}
+
+.dashboard-chart-card .card-body {
+  padding: 18px;
+}
+
+.dashboard-chart-wrap {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  min-height: 200px;
+}
+
+.dashboard-chart-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Chart fallback bila library gagal dimuat */
+.dashboard-chart-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 200px;
+  padding: 20px;
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-surface-alt);
+  border-radius: var(--radius);
+  border: 1px dashed var(--color-border-strong);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.dashboard-chart-fallback strong {
+  display: block;
+  color: var(--color-navy);
+  margin-bottom: 4px;
+  font-size: 0.88rem;
+}
+
+/* ---------- Chart legend (custom) ---------- */
+.dashboard-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.dashboard-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--color-text-soft);
+  font-weight: 500;
+}
+
+.dashboard-chart-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* ---------- Barang paling sering disewa ---------- */
+.dashboard-top-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dashboard-top-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.dashboard-top-item:hover {
+  background: #fff;
+  border-color: var(--color-border-strong);
+}
+
+.dashboard-top-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.dashboard-top-item:nth-child(1) .dashboard-top-rank {
+  background: linear-gradient(135deg, #FF8A00, #FFB65C);
+  color: #fff;
+  border-color: transparent;
+}
+
+.dashboard-top-item:nth-child(2) .dashboard-top-rank {
+  background: linear-gradient(135deg, #1E5BA8, #2F74C8);
+  color: #fff;
+  border-color: transparent;
+}
+
+.dashboard-top-item:nth-child(3) .dashboard-top-rank {
+  background: linear-gradient(135deg, #0F2A4A, #1E5BA8);
+  color: #fff;
+  border-color: transparent;
+}
+
+.dashboard-top-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #E2E8F0;
+  border: 1px solid var(--color-border);
+}
+
+.dashboard-top-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-top-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard-top-meta {
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard-top-count {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--color-orange-dark);
+  background: rgba(255, 138, 0, 0.1);
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 138, 0, 0.25);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.3;
+}
+
+/* ---------- Aktivitas terbaru ---------- */
+.dashboard-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.dashboard-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+}
+
+.dashboard-activity-item:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.dashboard-activity-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+.dashboard-activity-icon.type-create  { background: var(--color-info-bg);    color: var(--color-info); }
+.dashboard-activity-icon.type-update  { background: var(--color-warning-bg); color: var(--color-warning); }
+.dashboard-activity-icon.type-delete  { background: var(--color-danger-bg);  color: var(--color-danger); }
+.dashboard-activity-icon.type-rental  { background: rgba(255, 138, 0, 0.14); color: var(--color-orange-dark); }
+.dashboard-activity-icon.type-return  { background: var(--color-success-bg); color: var(--color-success); }
+
+.dashboard-activity-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-activity-text {
+  font-size: 0.86rem;
+  color: var(--color-text-soft);
+  margin: 0 0 3px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.dashboard-activity-text strong {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+.dashboard-activity-time {
+  font-size: 0.72rem;
+  color: var(--color-text-faint);
+  margin: 0;
+}
+
+/* ---------- Jadwal pengembalian hari ini ---------- */
+.dashboard-returns-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dashboard-return-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-orange);
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.dashboard-return-item.is-late {
+  border-left-color: var(--color-danger);
+  background: rgba(220, 38, 38, 0.05);
+}
+
+.dashboard-return-item.is-done {
+  border-left-color: var(--color-success);
+  opacity: 0.7;
+}
+
+.dashboard-return-time {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-return-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-return-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin: 0 0 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard-return-meta {
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Statistik kecil / bar ---------- */
+.dashboard-mini-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-surface-alt);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.dashboard-mini-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-blue), var(--color-blue-light));
+  transition: width 500ms var(--ease);
+}
+
+.dashboard-mini-bar-fill.is-orange {
+  background: linear-gradient(90deg, var(--color-orange), var(--color-orange-light));
+}
+
+.dashboard-mini-bar-fill.is-green {
+  background: linear-gradient(90deg, var(--color-success), #4ADE80);
+}
+
+.dashboard-mini-bar-fill.is-red {
+  background: linear-gradient(90deg, var(--color-danger), #F87171);
+}
+
+/* ---------- Penyewaan per status (donut ringkas) ---------- */
+.dashboard-status-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dashboard-status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+
+.dashboard-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dashboard-status-label {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-soft);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard-status-value {
+  font-weight: 800;
+  color: var(--color-navy);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Skeleton khusus dashboard ---------- */
+.dashboard-kpi-skeleton {
+  height: 96px;
+  border-radius: var(--radius-lg);
+}
+
+.dashboard-chart-skeleton {
+  height: 240px;
+  border-radius: var(--radius);
+}
+
+.dashboard-list-skeleton {
+  height: 60px;
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+}
+
+/* ---------- Header spesifik dashboard ---------- */
+.dashboard-greeting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(15, 42, 74, 0.05), rgba(30, 91, 168, 0.08));
+  border: 1px solid rgba(30, 91, 168, 0.15);
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.dashboard-greeting-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+}
+
+.dashboard-greeting-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.88rem;
+  color: var(--color-text-soft);
+  line-height: 1.4;
+}
+
+.dashboard-greeting-text strong {
+  color: var(--color-navy);
+}
+
+.dashboard-date-chip {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.3;
+}
+
+/* ---------- Info banner demo ---------- */
+.dashboard-demo-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: rgba(255, 138, 0, 0.08);
+  border: 1px solid rgba(255, 138, 0, 0.28);
+  font-size: 0.8rem;
+  color: var(--color-text-soft);
+  line-height: 1.5;
+}
+
+.dashboard-demo-banner svg {
+  color: var(--color-orange-dark);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.dashboard-demo-banner strong {
+  color: var(--color-orange-dark);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .dashboard-wrap {
+    gap: 14px;
+  }
+
+  .dashboard-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .dashboard-kpi-grid .kpi-card {
+    min-height: 88px;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .dashboard-kpi-grid .kpi-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .dashboard-kpi-grid .kpi-value {
+    font-size: 1.05rem;
+  }
+
+  .dashboard-kpi-grid .kpi-label {
+    font-size: 0.65rem;
+  }
+
+  .dashboard-kpi-grid .kpi-meta {
+    font-size: 0.68rem;
+  }
+
+  .dashboard-chart-wrap {
+    height: 200px;
+  }
+
+  .dashboard-top-item {
+    padding: 8px 10px;
+    gap: 10px;
+  }
+
+  .dashboard-top-thumb {
+    width: 38px;
+    height: 38px;
+  }
+
+  .dashboard-top-name {
+    font-size: 0.82rem;
+  }
+
+  .dashboard-top-count {
+    font-size: 0.74rem;
+    padding: 3px 7px;
+  }
+
+  .dashboard-activity-item {
+    padding: 10px 0;
+    gap: 10px;
+  }
+
+  .dashboard-activity-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .dashboard-activity-text {
+    font-size: 0.8rem;
+  }
+
+  .dashboard-return-item {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .dashboard-return-time {
+    font-size: 0.74rem;
+    padding: 3px 6px;
+  }
+
+  .dashboard-greeting {
+    padding: 10px 12px;
+  }
+
+  .dashboard-date-chip {
+    font-size: 0.68rem;
+    padding: 4px 8px;
+  }
+
+  .dashboard-demo-banner {
+    font-size: 0.74rem;
+    padding: 10px 12px;
+  }
+}
+
+/* HP sangat kecil */
+@media (max-width: 360px) {
+  .dashboard-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-kpi-grid .kpi-card {
+    min-height: 76px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 899px) {
+  .dashboard-kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-mini-bar-fill {
+    transition: none;
+  }
+}

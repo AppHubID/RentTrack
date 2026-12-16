@@ -1,0 +1,1418 @@
+/* ============================================================
+   RentTrack — Inventory Styles
+   Styling khusus modul Inventaris, Kategori, Ketersediaan,
+   QR Inventaris, Kondisi, dan Perawatan Barang
+   ============================================================ */
+
+/* ============================================================
+   1. INVENTORY TOOLBAR & FILTER
+   ============================================================ */
+.inventory-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 16px;
+}
+
+.inventory-toolbar .search-bar {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.inventory-toolbar .form-select {
+  flex: 0 1 170px;
+  min-width: 130px;
+  min-height: 42px;
+  padding: 9px 34px 9px 12px;
+  font-size: 0.84rem;
+}
+
+.inventory-toolbar .btn,
+.inventory-toolbar .btn-primary,
+.inventory-toolbar .btn-outline {
+  flex-shrink: 0;
+}
+
+.inventory-toolbar-count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  margin-left: auto;
+  padding: 6px 10px;
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  line-height: 1.3;
+}
+
+.inventory-toolbar-count strong {
+  color: var(--color-navy);
+  font-weight: 800;
+}
+
+/* ============================================================
+   2. INVENTORY GRID — kartu barang
+   ============================================================ */
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+/* ---------- Inventory Card ---------- */
+.inv-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  transition:
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+  isolation: isolate;
+}
+
+.inv-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(30, 91, 168, 0.25);
+  transform: translateY(-2px);
+}
+
+.inv-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #E2E8F0, #CBD5E1);
+  overflow: hidden;
+}
+
+.inv-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease);
+  display: block;
+}
+
+.inv-card:hover .inv-card-media img {
+  transform: scale(1.05);
+}
+
+/* Badge status di atas media */
+.inv-card-status {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  line-height: 1.3;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.inv-card-status.status-available {
+  background: rgba(22, 163, 74, 0.92);
+  color: #fff;
+  border-color: rgba(22, 163, 74, 0.8);
+}
+.inv-card-status.status-booked {
+  background: rgba(30, 91, 168, 0.92);
+  color: #fff;
+  border-color: rgba(30, 91, 168, 0.8);
+}
+.inv-card-status.status-rented {
+  background: rgba(255, 138, 0, 0.95);
+  color: #fff;
+  border-color: rgba(255, 138, 0, 0.8);
+}
+.inv-card-status.status-inspection {
+  background: rgba(217, 119, 6, 0.92);
+  color: #fff;
+  border-color: rgba(217, 119, 6, 0.8);
+}
+.inv-card-status.status-maintenance {
+  background: rgba(100, 116, 139, 0.92);
+  color: #fff;
+  border-color: rgba(100, 116, 139, 0.8);
+}
+.inv-card-status.status-unavailable {
+  background: rgba(220, 38, 38, 0.92);
+  color: #fff;
+  border-color: rgba(220, 38, 38, 0.8);
+}
+
+/* Kode inventaris di kanan atas media */
+.inv-card-code {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  background: rgba(255, 255, 255, 0.92);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(15, 42, 74, 0.12);
+  letter-spacing: 0.3px;
+  line-height: 1.3;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* ---------- Card Body ---------- */
+.inv-card-body {
+  padding: 14px 15px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.inv-card-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  margin: 0;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.inv-card-brand {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inv-card-brand .dot {
+  color: var(--color-orange);
+  margin: 0 4px;
+  font-weight: 900;
+}
+
+.inv-card-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 3px 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--color-blue);
+  background: rgba(30, 91, 168, 0.08);
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(30, 91, 168, 0.2);
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.inv-card-desc {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  margin: 2px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+/* Harga & satuan */
+.inv-card-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.inv-card-price {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.inv-card-price-unit {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+/* Baris jumlah unit & kondisi */
+.inv-card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+
+.inv-card-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.inv-card-meta-item strong {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+.inv-card-condition {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  line-height: 1.3;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.inv-card-condition.cond-good {
+  background: var(--color-success-bg);
+  color: #166534;
+  border-color: rgba(22, 163, 74, 0.25);
+}
+.inv-card-condition.cond-fair {
+  background: var(--color-warning-bg);
+  color: #92400E;
+  border-color: rgba(217, 119, 6, 0.25);
+}
+.inv-card-condition.cond-damaged {
+  background: var(--color-danger-bg);
+  color: #991B1B;
+  border-color: rgba(220, 38, 38, 0.25);
+}
+
+/* ---------- Card Actions ---------- */
+.inv-card-actions {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-alt);
+  flex-wrap: wrap;
+}
+
+.inv-card-actions .btn,
+.inv-card-actions .btn-ghost,
+.inv-card-actions .btn-outline,
+.inv-card-actions .btn-danger {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px 10px;
+  font-size: 0.76rem;
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  justify-content: center;
+}
+
+.inv-card-actions .btn-icon {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  min-height: 36px;
+}
+
+/* ============================================================
+   3. INVENTORY FORM (dalam modal)
+   ============================================================ */
+.inv-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.inv-form-grid .form-group-full {
+  grid-column: 1 / -1;
+}
+
+.inv-form-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1.5px dashed var(--color-border-strong);
+  background: var(--color-surface-alt);
+  margin-top: 4px;
+}
+
+.inv-form-preview-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: #E2E8F0;
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.inv-form-preview-info {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.inv-form-preview-info strong {
+  color: var(--color-navy);
+  display: block;
+  font-size: 0.82rem;
+  margin-bottom: 2px;
+}
+
+.inv-form-photo-input {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-surface-alt);
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.inv-form-photo-input:hover {
+  border-color: var(--color-blue);
+}
+
+.inv-form-photo-input::file-selector-button {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-blue);
+  border: none;
+  border-radius: var(--radius-sm);
+  margin-right: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.inv-form-photo-input::file-selector-button:hover {
+  background: var(--color-navy);
+}
+
+/* ============================================================
+   4. CATEGORIES MODULE
+   ============================================================ */
+.categories-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.categories-add-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.categories-add-bar .form-control {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.categories-add-bar .btn-primary {
+  flex-shrink: 0;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.cat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.cat-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(30, 91, 168, 0.25);
+  transform: translateY(-1px);
+}
+
+.cat-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 91, 168, 0.08);
+  color: var(--color-blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  border: 1px solid rgba(30, 91, 168, 0.15);
+}
+
+.cat-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cat-card-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin: 0 0 2px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.cat-card-count {
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.cat-card-count strong {
+  color: var(--color-navy);
+  font-weight: 800;
+}
+
+.cat-card-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.cat-card-actions .btn-icon {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+}
+
+/* ============================================================
+   5. AVAILABILITY MODULE
+   ============================================================ */
+.availability-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.availability-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.availability-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+}
+
+.availability-stat-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.04);
+}
+
+.availability-stat-dot.available   { background: var(--color-success); }
+.availability-stat-dot.booked      { background: var(--color-blue); }
+.availability-stat-dot.rented      { background: var(--color-orange); }
+.availability-stat-dot.inspection  { background: var(--color-warning); }
+.availability-stat-dot.maintenance { background: var(--color-text-muted); }
+.availability-stat-dot.unavailable { background: var(--color-danger); }
+
+.availability-stat-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.availability-stat-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--color-text-muted);
+  margin: 0 0 2px;
+  line-height: 1.3;
+}
+
+.availability-stat-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  margin: 0;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.availability-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.availability-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+  border-left: 3px solid var(--color-border-strong);
+  transition: box-shadow var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.availability-row:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.availability-row.status-available   { border-left-color: var(--color-success); }
+.availability-row.status-booked      { border-left-color: var(--color-blue); }
+.availability-row.status-rented      { border-left-color: var(--color-orange); }
+.availability-row.status-inspection  { border-left-color: var(--color-warning); }
+.availability-row.status-maintenance { border-left-color: var(--color-text-muted); }
+.availability-row.status-unavailable { border-left-color: var(--color-danger); }
+
+.availability-row-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #E2E8F0;
+  border: 1px solid var(--color-border);
+}
+
+.availability-row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.availability-row-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.availability-row-meta {
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.35;
+}
+
+.availability-row-status {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.3;
+  border: 1px solid transparent;
+}
+
+.availability-row-status.st-available   { background: var(--color-success-bg); color: #166534; border-color: rgba(22, 163, 74, 0.25); }
+.availability-row-status.st-booked      { background: var(--color-info-bg);    color: #075985; border-color: rgba(30, 91, 168, 0.25); }
+.availability-row-status.st-rented      { background: rgba(255, 138, 0, 0.14); color: var(--color-orange-dark); border-color: rgba(255, 138, 0, 0.28); }
+.availability-row-status.st-inspection  { background: var(--color-warning-bg); color: #92400E; border-color: rgba(217, 119, 6, 0.25); }
+.availability-row-status.st-maintenance { background: #F1F5F9;                 color: #475569; border-color: rgba(100, 116, 139, 0.25); }
+.availability-row-status.st-unavailable { background: var(--color-danger-bg);  color: #991B1B; border-color: rgba(220, 38, 38, 0.25); }
+
+/* ============================================================
+   6. QR INVENTORY MODULE
+   ============================================================ */
+.qr-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.qr-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.qr-toolbar .search-bar {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 12px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+  text-align: center;
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.qr-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(30, 91, 168, 0.25);
+  transform: translateY(-2px);
+}
+
+.qr-card-canvas-wrap {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.qr-card-canvas-wrap canvas,
+.qr-card-canvas-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.qr-card-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin: 0;
+  line-height: 1.35;
+  width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.qr-card-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  background: var(--color-surface-alt);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+  word-break: break-all;
+}
+
+.qr-card-actions {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.qr-card-actions .btn,
+.qr-card-actions .btn-outline,
+.qr-card-actions .btn-ghost {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 8px;
+  font-size: 0.72rem;
+  min-height: 34px;
+  border-radius: var(--radius-sm);
+}
+
+.qr-empty-canvas {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-faint);
+  font-size: 0.7rem;
+  text-align: center;
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+  padding: 8px;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   7. CONDITION DOCUMENTATION MODULE
+   ============================================================ */
+.condition-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.condition-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.condition-picker .form-select {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.condition-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.condition-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.condition-panel-header {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-alt);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.condition-panel-header-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.condition-panel-header-icon.before {
+  background: rgba(30, 91, 168, 0.12);
+  color: var(--color-blue);
+}
+
+.condition-panel-header-icon.after {
+  background: rgba(255, 138, 0, 0.14);
+  color: var(--color-orange-dark);
+}
+
+.condition-panel-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.condition-panel-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.condition-notes {
+  font-size: 0.82rem;
+  color: var(--color-text-soft);
+  line-height: 1.5;
+  margin: 0;
+  word-break: break-word;
+}
+
+.condition-notes-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+  margin: 0 0 3px;
+  line-height: 1.3;
+}
+
+.condition-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.condition-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  background: #E2E8F0;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.condition-photo:hover {
+  transform: scale(1.04);
+  border-color: var(--color-blue);
+}
+
+.condition-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.condition-checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--color-text-soft);
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+  line-height: 1.35;
+}
+
+.condition-checklist-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.condition-checklist-item.is-checked {
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+/* ============================================================
+   8. MAINTENANCE MODULE
+   ============================================================ */
+.maintenance-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.maintenance-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.maintenance-toolbar .form-select {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.maintenance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.maintenance-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+  border-left: 3px solid var(--color-border-strong);
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+
+.maintenance-row:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.maintenance-row.mt-scheduled { border-left-color: var(--color-blue); }
+.maintenance-row.mt-progress  { border-left-color: var(--color-orange); }
+.maintenance-row.mt-done      { border-left-color: var(--color-success); opacity: 0.85; }
+.maintenance-row.mt-overdue   { border-left-color: var(--color-danger); background: rgba(220, 38, 38, 0.04); }
+
+.maintenance-row-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.maintenance-row.mt-scheduled .maintenance-row-icon { color: var(--color-blue); }
+.maintenance-row.mt-progress  .maintenance-row-icon { color: var(--color-orange-dark); }
+.maintenance-row.mt-done      .maintenance-row-icon { color: var(--color-success); }
+.maintenance-row.mt-overdue   .maintenance-row-icon { color: var(--color-danger); }
+
+.maintenance-row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.maintenance-row-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin: 0 0 3px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.maintenance-row-meta {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.maintenance-row-meta strong {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+.maintenance-row-date {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.maintenance-row-status {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.3;
+  border: 1px solid transparent;
+}
+
+.maintenance-row-status.mt-scheduled { background: var(--color-info-bg);    color: #075985; border-color: rgba(30, 91, 168, 0.25); }
+.maintenance-row-status.mt-progress  { background: rgba(255, 138, 0, 0.14); color: var(--color-orange-dark); border-color: rgba(255, 138, 0, 0.28); }
+.maintenance-row-status.mt-done      { background: var(--color-success-bg); color: #166534; border-color: rgba(22, 163, 74, 0.25); }
+.maintenance-row-status.mt-overdue   { background: var(--color-danger-bg);  color: #991B1B; border-color: rgba(220, 38, 38, 0.25); }
+
+.maintenance-row-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.maintenance-row-actions .btn,
+.maintenance-row-actions .btn-outline,
+.maintenance-row-actions .btn-ghost,
+.maintenance-row-actions .btn-success,
+.maintenance-row-actions .btn-danger {
+  padding: 6px 10px;
+  font-size: 0.74rem;
+  min-height: 34px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   9. EMPTY STATE untuk modul inventaris
+   ============================================================ */
+.inv-empty {
+  padding: 36px 18px;
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.inv-empty strong {
+  display: block;
+  color: var(--color-navy);
+  font-size: 0.94rem;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   10. RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .inventory-toolbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .inventory-toolbar .search-bar {
+    flex: 1 1 100%;
+  }
+
+  .inventory-toolbar .form-select {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+  }
+
+  .inventory-toolbar-count {
+    flex: 1 1 100%;
+    text-align: center;
+    margin-left: 0;
+  }
+
+  .inventory-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+  }
+
+  .inv-card-body {
+    padding: 11px 12px 10px;
+    gap: 5px;
+  }
+
+  .inv-card-title {
+    font-size: 0.86rem;
+  }
+
+  .inv-card-price {
+    font-size: 0.92rem;
+  }
+
+  .inv-card-actions {
+    padding: 8px 10px 10px;
+    gap: 4px;
+  }
+
+  .inv-card-actions .btn,
+  .inv-card-actions .btn-ghost,
+  .inv-card-actions .btn-outline,
+  .inv-card-actions .btn-danger {
+    font-size: 0.7rem;
+    min-height: 34px;
+    padding: 6px 8px;
+  }
+
+  .inv-form-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .inv-form-preview {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .categories-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .cat-card {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .cat-card-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cat-card-name {
+    font-size: 0.82rem;
+  }
+
+  .cat-card-count {
+    font-size: 0.68rem;
+  }
+
+  .availability-row {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .availability-row-thumb {
+    width: 40px;
+    height: 40px;
+  }
+
+  .availability-row-title {
+    font-size: 0.82rem;
+  }
+
+  .availability-row-meta {
+    font-size: 0.7rem;
+  }
+
+  .availability-row-status {
+    font-size: 0.62rem;
+    padding: 3px 7px;
+  }
+
+  .qr-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+
+  .qr-card {
+    padding: 12px 10px 12px;
+    gap: 8px;
+  }
+
+  .qr-card-canvas-wrap,
+  .qr-empty-canvas {
+    width: 120px;
+    height: 120px;
+  }
+
+  .qr-card-name {
+    font-size: 0.78rem;
+  }
+
+  .qr-card-code {
+    font-size: 0.64rem;
+  }
+
+  .condition-columns {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .condition-panel-body {
+    padding: 12px;
+  }
+
+  .maintenance-row {
+    padding: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .maintenance-row-date,
+  .maintenance-row-status {
+    font-size: 0.66rem;
+  }
+}
+
+/* HP sangat kecil */
+@media (max-width: 420px) {
+  .inventory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .qr-card-canvas-wrap,
+  .qr-empty-canvas {
+    width: 100px;
+    height: 100px;
+  }
+
+  .availability-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .availability-stat {
+    padding: 10px 12px;
+  }
+
+  .availability-stat-value {
+    font-size: 1.05rem;
+  }
+
+  .maintenance-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .maintenance-row-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .maintenance-row-date,
+  .maintenance-row-status {
+    align-self: flex-start;
+  }
+
+  .maintenance-row-actions {
+    justify-content: stretch;
+  }
+
+  .maintenance-row-actions .btn,
+  .maintenance-row-actions .btn-outline,
+  .maintenance-row-actions .btn-ghost,
+  .maintenance-row-actions .btn-success,
+  .maintenance-row-actions .btn-danger {
+    flex: 1 1 auto;
+  }
+}
+
+/* Tablet */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .inventory-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+
+  .qr-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+
+  .condition-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .inv-card,
+  .inv-card-media img,
+  .cat-card,
+  .qr-card,
+  .availability-row,
+  .maintenance-row,
+  .condition-photo {
+    transition: none;
+  }
+
+  .inv-card:hover,
+  .inv-card:hover .inv-card-media img,
+  .cat-card:hover,
+  .qr-card:hover,
+  .condition-photo:hover {
+    transform: none;
+  }
+}

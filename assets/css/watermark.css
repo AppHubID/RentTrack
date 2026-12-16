@@ -1,0 +1,556 @@
+/* ============================================================
+   RentTrack — Watermark Styles
+   Menampilkan watermark AppHub Nusantara secara jelas namun
+   tidak menghalangi tombol, input, atau interaksi.
+   ============================================================ */
+
+/* ============================================================
+   1. RUNNING WATERMARK (bar atas)
+   ============================================================ */
+.running-watermark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--watermark-h, 32px);
+  z-index: var(--z-watermark, 200);
+  background: linear-gradient(90deg, #0B2039 0%, #0F2A4A 50%, #123A66 100%);
+  color: #FFE7C2;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 138, 0, 0.35);
+  box-shadow: 0 2px 8px rgba(7, 24, 43, 0.25);
+  pointer-events: auto;
+  user-select: none;
+}
+
+.running-watermark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 138, 0, 0.08) 25%,
+    rgba(255, 138, 0, 0.16) 50%,
+    rgba(255, 138, 0, 0.08) 75%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: wm-glow 4s ease-in-out infinite;
+}
+
+@keyframes wm-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.running-watermark-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+  white-space: nowrap;
+  animation: wm-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.running-watermark-track > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 28px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #FFE7C2;
+  flex-shrink: 0;
+  line-height: 1;
+  position: relative;
+}
+
+.running-watermark-track > span::after {
+  content: "◆";
+  position: absolute;
+  right: -8px;
+  color: var(--color-orange, #FF8A00);
+  font-size: 0.55rem;
+  opacity: 0.85;
+}
+
+.running-watermark-track a {
+  color: #FFB65C;
+  text-decoration: none;
+  font-weight: 800;
+  border-bottom: 1px dashed rgba(255, 182, 92, 0.55);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.running-watermark-track a:hover {
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+@keyframes wm-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Pastikan marquee punya minimal 2 salinan untuk seamless loop.
+   Bila hanya ada 1 span, tetap bergerak. */
+.running-watermark-track {
+  animation: wm-marquee 26s linear infinite;
+}
+
+/* Pause saat hover (opsional, agar orang bisa membaca) */
+.running-watermark:hover .running-watermark-track {
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   2. WATERMARK PATTERN — pola berulang pada area tertentu
+   ============================================================ */
+.watermark-pattern {
+  position: relative;
+  isolation: isolate;
+}
+
+.watermark-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(15, 42, 74, 0) 0px,
+      rgba(15, 42, 74, 0) 40px,
+      rgba(15, 42, 74, 1) 40px,
+      rgba(15, 42, 74, 1) 41px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(15, 42, 74, 0) 0px,
+      rgba(15, 42, 74, 0) 40px,
+      rgba(15, 42, 74, 1) 40px,
+      rgba(15, 42, 74, 1) 41px
+    );
+  background-size: 56px 56px;
+}
+
+.watermark-pattern > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Untuk area konten gelap (sidebar, header) */
+.watermark-pattern.watermark-on-dark::before {
+  opacity: 0.06;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0) 0px,
+      rgba(255, 255, 255, 0) 42px,
+      rgba(255, 255, 255, 1) 42px,
+      rgba(255, 255, 255, 1) 43px
+    );
+  background-size: 60px 60px;
+}
+
+/* ============================================================
+   3. WATERMARK CARD — badge kecil di kartu
+   ============================================================ */
+.watermark-card {
+  position: relative;
+}
+
+.watermark-card::after {
+  content: "DEMO • AppHub Nusantara";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: rgba(15, 42, 74, 0.38);
+  background: rgba(255, 255, 255, 0.55);
+  padding: 2px 6px;
+  border-radius: 4px;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1.2;
+  white-space: nowrap;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* ============================================================
+   4. WATERMARK STAMP — stempel miring pada dokumen
+   ============================================================ */
+.watermark-stamp {
+  position: relative;
+  overflow: hidden;
+}
+
+.watermark-stamp::after {
+  content: "INI HANYA CONTOH";
+  position: absolute;
+  top: 14px;
+  right: -44px;
+  transform: rotate(38deg);
+  z-index: 5;
+  background: rgba(255, 138, 0, 0.14);
+  color: rgba(224, 118, 0, 0.85);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  padding: 4px 52px;
+  pointer-events: none;
+  user-select: none;
+  border-top: 1px solid rgba(255, 138, 0, 0.35);
+  border-bottom: 1px solid rgba(255, 138, 0, 0.35);
+  box-shadow: 0 2px 6px rgba(255, 138, 0, 0.15);
+}
+
+.watermark-stamp.watermark-stamp-lg::after {
+  font-size: 12px;
+  padding: 6px 60px;
+  letter-spacing: 2px;
+  top: 20px;
+  right: -54px;
+}
+
+/* Varian stempel sudut kiri bawah */
+.watermark-stamp-bottom::after {
+  top: auto;
+  bottom: 14px;
+  right: auto;
+  left: -44px;
+  transform: rotate(-38deg);
+}
+
+/* ============================================================
+   5. WATERMARK DOCUMENT — watermark besar di dokumen/hasil
+   ============================================================ */
+.watermark-document {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.watermark-document::before {
+  content: "INI HANYA CONTOH — BUKAN TRANSAKSI NYATA";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-28deg);
+  z-index: 0;
+  font-size: clamp(22px, 6vw, 52px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: rgba(15, 42, 74, 0.06);
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+  width: 200%;
+  padding: 0 10%;
+}
+
+.watermark-document > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Watermark untuk konten yang di-print */
+@media print {
+  .running-watermark {
+    position: static;
+    height: auto;
+    background: #0F2A4A !important;
+    color: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 6px 0;
+  }
+
+  .running-watermark-track {
+    animation: none !important;
+    transform: none !important;
+    display: block;
+  }
+
+  .running-watermark-track > span {
+    display: inline-block;
+    padding: 0 12px;
+  }
+
+  .running-watermark-track > span:not(:first-child) {
+    display: none;
+  }
+
+  .watermark-document::before {
+    color: rgba(15, 42, 74, 0.12) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .watermark-stamp::after {
+    background: rgba(255, 138, 0, 0.2) !important;
+    color: rgba(224, 118, 0, 0.95) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ============================================================
+   6. WATERMARK TEXT — badge inline teks kecil
+   ============================================================ */
+.watermark-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: rgba(15, 42, 74, 0.55);
+  background: rgba(15, 42, 74, 0.05);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px dashed rgba(15, 42, 74, 0.2);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.watermark-text::before {
+  content: "◈";
+  color: var(--color-orange, #FF8A00);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+/* Watermark text untuk latar gelap */
+.watermark-text.watermark-on-dark {
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================================
+   7. WATERMARK FOOTER BAR (disisipkan modul di footer dinamis)
+   ============================================================ */
+.watermark-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  background: linear-gradient(90deg, #0B2039, #0F2A4A, #123A66);
+  border-top: 1px solid rgba(255, 138, 0, 0.3);
+  letter-spacing: 0.3px;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.watermark-footer-bar a {
+  color: #FFB65C;
+  text-decoration: none;
+  font-weight: 800;
+  border-bottom: 1px dashed rgba(255, 182, 92, 0.5);
+}
+
+.watermark-footer-bar a:hover {
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+/* ============================================================
+   8. WATERMARK BADGE — badge kecil "HANYA DEMO"
+   ============================================================ */
+.watermark-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-radius: 999px;
+  background: rgba(255, 138, 0, 0.14);
+  color: var(--color-orange-dark, #E07600);
+  border: 1px solid rgba(255, 138, 0, 0.32);
+  white-space: nowrap;
+  user-select: none;
+  line-height: 1.4;
+}
+
+.watermark-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-orange, #FF8A00);
+  box-shadow: 0 0 0 2px rgba(255, 138, 0, 0.25);
+  flex-shrink: 0;
+  animation: wm-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes wm-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ============================================================
+   9. PENYESUAIAN UNTUK HALAMAN YANG MEMILIKI WATERMARK BAR
+   Halaman (index.html, 404.html) menggunakan running-watermark
+   di atas — offset konten sudah diatur di style.css via
+   padding-top: var(--watermark-h) pada .app dan .error-page.
+   ============================================================ */
+
+/* Pastikan saat body langsung tanpa .app (mis. 404) konten
+   tidak tertutup watermark */
+body:not(.has-app) .error-page,
+body.has-watermark {
+  padding-top: var(--watermark-h, 32px);
+}
+
+/* ============================================================
+   10. RESPONSIVE WATERMARK
+   ============================================================ */
+@media (max-width: 640px) {
+  :root {
+    --watermark-h: 28px;
+  }
+
+  .running-watermark-track > span {
+    font-size: 0.7rem;
+    padding: 0 18px;
+    letter-spacing: 0.3px;
+  }
+
+  .running-watermark-track {
+    animation-duration: 22s;
+  }
+
+  .watermark-card::after {
+    font-size: 0.52rem;
+    padding: 2px 5px;
+    top: 6px;
+    right: 6px;
+  }
+
+  .watermark-stamp::after {
+    font-size: 8px;
+    padding: 3px 40px;
+    top: 12px;
+    right: -32px;
+    letter-spacing: 1px;
+  }
+
+  .watermark-stamp.watermark-stamp-lg::after {
+    font-size: 10px;
+    padding: 5px 48px;
+    top: 16px;
+    right: -44px;
+  }
+
+  .watermark-document::before {
+    font-size: clamp(16px, 5vw, 32px);
+    letter-spacing: 1px;
+  }
+
+  .watermark-text {
+    font-size: 0.62rem;
+    padding: 2px 6px;
+  }
+
+  .watermark-badge {
+    font-size: 0.6rem;
+    padding: 2px 7px;
+  }
+
+  .watermark-footer-bar {
+    font-size: 0.68rem;
+    padding: 8px 12px;
+    gap: 6px;
+  }
+}
+
+/* Landscape HP — watermark bar lebih pendek lagi */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --watermark-h: 24px;
+  }
+
+  .running-watermark-track > span {
+    font-size: 0.66rem;
+    padding: 0 16px;
+  }
+}
+
+/* ============================================================
+   11. REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .running-watermark-track {
+    animation: none;
+    transform: none;
+  }
+
+  .running-watermark::before,
+  .watermark-badge::before {
+    animation: none;
+  }
+
+  /* Tanpa animasi, tampilkan satu span saja agar tidak meluber */
+  .running-watermark-track > span:not(:first-child) {
+    display: none;
+  }
+
+  .running-watermark-track > span:first-child {
+    width: 100%;
+    justify-content: center;
+    padding: 0 12px;
+    text-align: center;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ============================================================
+   12. SAFETY — watermark tidak boleh menangkap pointer
+   (kecuali link di running watermark dan footer bar)
+   ============================================================ */
+.running-watermark-track > span {
+  pointer-events: none;
+}
+
+.running-watermark-track a {
+  pointer-events: auto;
+}
+
+.watermark-pattern::before,
+.watermark-card::after,
+.watermark-stamp::after,
+.watermark-document::before {
+  pointer-events: none;
+}
+
+/* ============================================================
+   13. KONSISTENSI DI HALAMAN ERROR (404)
+   ============================================================ */
+.error-page .running-watermark {
+  /* running watermark memakai fixed top, 404 sudah punya spacing
+     di .error-header. Tidak perlu override tambahan. */
+}
